@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS products_active_name_idx ON products(is_deleted,name)

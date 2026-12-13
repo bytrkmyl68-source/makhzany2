@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS stock_movements_created_idx ON stock_movements(created_at DESC)

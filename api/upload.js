@@ -1,0 +1,3 @@
+import { storage } from 'hatchable';
+export const access='public';
+export default async function(req,res){if(req.method!=='POST')return res.status(405).json({error:'Method not allowed'});const f=(req.files||[])[0];if(!f)return res.status(400).json({error:'اختر صورة أولاً'});if(!String(f.contentType||'').startsWith('image/'))return res.status(400).json({error:'الملف يجب أن يكون صورة'});if(f.buffer.byteLength>4*1024*1024)return res.status(413).json({error:'حجم الصورة يجب ألا يتجاوز 4 ميجابايت'});const ext=(String(f.filename||'image').split('.').pop()||'jpg').replace(/[^a-z0-9]/gi,'').slice(0,8)||'jpg';const key='products/'+crypto.randomUUID()+'.'+ext;const url=await storage.put(key,f.buffer,f.contentType);res.json({url});}

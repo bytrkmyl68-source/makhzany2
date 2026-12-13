@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS audit_logs (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), entity_type TEXT NOT NULL, entity_id UUID, entity_name_snapshot TEXT NOT NULL, action TEXT NOT NULL CHECK (action IN ('created','updated','deleted')), old_data JSONB, new_data JSONB, person_name TEXT NOT NULL DEFAULT 'المدير', created_at TIMESTAMPTZ NOT NULL DEFAULT now())

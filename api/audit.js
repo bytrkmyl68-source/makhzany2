@@ -1,0 +1,3 @@
+import { db } from 'hatchable';
+export const access='public';
+export default async function(req,res){if(req.method!=='GET')return res.status(405).json({error:'Method not allowed'});const q=String(req.query?.q||'').trim();const {rows}=await db.query("SELECT * FROM audit_logs WHERE ($1='' OR entity_name_snapshot ILIKE '%' || $1 || '%' OR person_name ILIKE '%' || $1 || '%') ORDER BY created_at DESC",[q]);res.json(rows)}

@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS backup_runs (id UUID PRIMARY KEY DEFAULT gen_random_uuid(), storage_key TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'completed', product_count INTEGER NOT NULL DEFAULT 0, movement_count INTEGER NOT NULL DEFAULT 0, created_at TIMESTAMPTZ NOT NULL DEFAULT now())
